@@ -1,4 +1,4 @@
-package Ex06;
+package Bai06;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -6,16 +6,17 @@ import java.util.List;
 public class UserService {
     public User updateProfile(User existingUser,
                               UserProfile newProfile,
-                              List<User> allUsers){
-        if(newProfile.getBirthDate().isAfter(LocalDate.now())){
+                              List<User> allUsers) {
+        if (newProfile.getBirthDate().isAfter(LocalDate.now())) {
             return null;
         }
-
         String newEmail = newProfile.getEmail();
-        for(User u : allUsers){
-
-            if(u != existingUser && u.getEmail().equals(newEmail)){
-                return null;
+        if (allUsers != null) {
+            for (User user : allUsers) {
+                if (user != existingUser &&
+                        user.getEmail().equalsIgnoreCase(newEmail)) {
+                    return null;
+                }
             }
         }
         existingUser.setEmail(newEmail);

@@ -1,23 +1,32 @@
-import Ex02.UserService;
-import org.testng.AssertJUnit;
-import org.testng.annotations.Test;
 
-import static org.testng.Assert.assertThrows;
-import static org.testng.AssertJUnit.*;
+import Bai02.UserService;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class UserServiceTest {
+
     @Test
-    void TC01_age18_validRegistration(){
-        AssertJUnit.assertEquals(true, new UserService().checkRegistrationAge(18));
+    void testAge18Valid() {
+        UserService service = new UserService();
+        int age = 18;
+        boolean result = service.checkRegistrationAge(age);
+        assertEquals(true, result);
     }
 
     @Test
-    void TC02_age17_invalidRegistration(){
-        assertEquals(false, new UserService().checkRegistrationAge(17));
+    void testAge17Invalid() {
+        UserService service = new UserService();
+        int age = 17;
+        boolean result = service.checkRegistrationAge(age);
+        assertEquals(false, result);
     }
 
     @Test
-    void TC03_negativeAge_throwsException(){
-        assertThrows(IllegalArgumentException.class, ()-> new UserService().checkRegistrationAge(-1));
+    void testNegativeAgeThrowsException() {
+        UserService service = new UserService();
+        int age = -1;
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.checkRegistrationAge(age);
+        });
     }
 }

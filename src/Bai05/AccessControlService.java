@@ -1,16 +1,21 @@
-package Ex05;
+package Bai05;
 
-public class AccessService {
+public class AccessControlService {
     public boolean canPerformAction(User user, Action action) {
         Role role = user.getRole();
-
         switch (role) {
             case ADMIN:
                 return true;
+
             case MODERATOR:
-                return action != Action.DELETE_USER;
+                if (action == Action.DELETE_USER) {
+                    return false;
+                }
+                return true;
+
             case USER:
                 return action == Action.VIEW_PROFILE;
+
             default:
                 return false;
         }

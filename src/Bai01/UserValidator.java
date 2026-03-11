@@ -1,15 +1,19 @@
-package Ex01;
+package Bai01;
 
 public class UserValidator {
     public boolean isValidUsername(String username) {
-        if (username == null)
-            return false;
-        if (username.length() < 6 || username.length() > 20) {
+        if (username == null) {
             return false;
         }
+        int length = username.length();
+        if (length < 6 || length > 20) {
+            return false;
+        }
+
         if (username.contains(" ")) {
             return false;
         }
+
         return true;
     }
 }

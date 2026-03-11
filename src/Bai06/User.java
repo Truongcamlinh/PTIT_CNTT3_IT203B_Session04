@@ -1,12 +1,12 @@
-package Ex06;
+package Bai06;
 
 import java.time.LocalDate;
 
-public class UserProfile {
+public class User {
     private String email;
     private LocalDate birthDate;
 
-    public UserProfile(String email, LocalDate birthDate) {
+    public User(String email, LocalDate birthDate) {
         this.email = email;
         this.birthDate = birthDate;
     }
@@ -14,7 +14,16 @@ public class UserProfile {
     public String getEmail() {
         return email;
     }
+
     public LocalDate getBirthDate() {
         return birthDate;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
     }
 }

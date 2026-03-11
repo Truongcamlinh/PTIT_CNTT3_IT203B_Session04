@@ -1,4 +1,4 @@
-package Ex05;
+package Bai05;
 
 public class User {
     private Role role;

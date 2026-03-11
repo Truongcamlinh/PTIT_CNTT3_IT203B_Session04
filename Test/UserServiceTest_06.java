@@ -1,98 +1,138 @@
-import Ex06.*;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
+import Bai06.*;
 
-class UserServiceTest_06 {
-    private UserService service;
-    private User existingUser;
-    private List<User> users;
+public class UserServiceTest_06 {
 
-    @BeforeEach
-    void setUp(){
-        service = new UserService();
-        existingUser =
-                new User("old@gmail.com",
-                        LocalDate.of(2000,1,1));
+    private UserService service = new UserService();
 
-        users = new ArrayList<>();
-        users.add(existingUser);
-    }
     @Test
-    void shouldUpdateProfile_whenEmailAndBirthDateValid(){
-        UserProfile profile =
+    void shouldUpdateProfileWhenEmailAndBirthDateValid() {
+
+        User existing = new User("old@gmail.com",
+                LocalDate.of(2000,1,1));
+
+        UserProfile newProfile =
                 new UserProfile("new@gmail.com",
                         LocalDate.of(1999,1,1));
 
-        User result =
-                service.updateProfile(existingUser, profile, users);
+        List<User> users = new ArrayList<>();
+
+        User result = service.updateProfile(existing,
+                newProfile,
+                users);
 
         assertNotNull(result);
     }
 
     @Test
-    void shouldRejectUpdate_whenBirthDateInFuture(){
-        UserProfile profile =
+    void shouldRejectUpdateWhenBirthDateInFuture() {
+
+        User existing = new User("user@gmail.com",
+                LocalDate.of(2000,1,1));
+
+        UserProfile newProfile =
                 new UserProfile("new@gmail.com",
                         LocalDate.now().plusDays(1));
 
-        User result =
-                service.updateProfile(existingUser, profile, users);
+        List<User> users = new ArrayList<>();
+
+        User result = service.updateProfile(existing,
+                newProfile,
+                users);
 
         assertNull(result);
     }
-    @Test
-    void shouldRejectUpdate_whenEmailAlreadyExists(){
-        users.add(new User("duplicate@gmail.com",
-                LocalDate.of(1999,1,1)));
 
-        UserProfile profile =
+    @Test
+    void shouldRejectUpdateWhenEmailDuplicated() {
+
+        User existing = new User("old@gmail.com",
+                LocalDate.of(2000,1,1));
+
+        User other =
+                new User("duplicate@gmail.com",
+                        LocalDate.of(1998,1,1));
+
+        List<User> users = new ArrayList<>();
+        users.add(other);
+
+        UserProfile newProfile =
                 new UserProfile("duplicate@gmail.com",
                         LocalDate.of(1999,1,1));
 
-        User result =
-                service.updateProfile(existingUser, profile, users);
+        User result = service.updateProfile(existing,
+                newProfile,
+                users);
 
         assertNull(result);
     }
 
     @Test
-    void shouldAllowUpdate_whenEmailSameAsCurrent(){
-        UserProfile profile =
-                new UserProfile("old@gmail.com",
-                        LocalDate.of(1995,1,1));
-        User result =
-                service.updateProfile(existingUser, profile, users);
+    void shouldAllowUpdateWhenEmailSameAsCurrent() {
+
+        User existing =
+                new User("same@gmail.com",
+                        LocalDate.of(2000,1,1));
+
+        List<User> users = new ArrayList<>();
+        users.add(existing);
+
+        UserProfile newProfile =
+                new UserProfile("same@gmail.com",
+                        LocalDate.of(1999,1,1));
+
+        User result = service.updateProfile(existing,
+                newProfile,
+                users);
 
         assertNotNull(result);
     }
+
     @Test
-    void shouldUpdate_whenUserListEmpty(){
-        List<User> emptyList = new ArrayList<>();
-        UserProfile profile =
+    void shouldUpdateWhenUserListEmpty() {
+
+        User existing =
+                new User("old@gmail.com",
+                        LocalDate.of(2000,1,1));
+
+        UserProfile newProfile =
                 new UserProfile("new@gmail.com",
                         LocalDate.of(1999,1,1));
 
-        User result =
-                service.updateProfile(existingUser, profile, emptyList);
+        List<User> users = new ArrayList<>();
+
+        User result = service.updateProfile(existing,
+                newProfile,
+                users);
 
         assertNotNull(result);
     }
-    @Test
-    void shouldRejectUpdate_whenMultipleConstraintsViolated(){
-        users.add(new User("duplicate@gmail.com",
-                LocalDate.of(1999,1,1)));
-        UserProfile profile =
-                new UserProfile("duplicate@gmail.com",
-                        LocalDate.now().plusDays(2));
 
-        User result =
-                service.updateProfile(existingUser, profile, users);
+    @Test
+    void shouldRejectWhenEmailDuplicatedAndBirthDateFuture() {
+
+        User existing =
+                new User("old@gmail.com",
+                        LocalDate.of(2000,1,1));
+
+        User other =
+                new User("duplicate@gmail.com",
+                        LocalDate.of(1998,1,1));
+
+        List<User> users = new ArrayList<>();
+        users.add(other);
+
+        UserProfile newProfile =
+                new UserProfile("duplicate@gmail.com",
+                        LocalDate.now().plusDays(1));
+
+        User result = service.updateProfile(existing,
+                newProfile,
+                users);
 
         assertNull(result);
     }
